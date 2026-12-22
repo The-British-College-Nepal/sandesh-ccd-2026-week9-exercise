@@ -2,16 +2,16 @@
 
 Fill out every field below after deploying `lambda_function.py` to **AWS Lambda (Python 3.12)**, connecting **Amazon API Gateway**, testing live, and deleting the API & Lambda function.
 
-- **Student Name:** TODO
-- **Student ID:** TODO
-- **AWS Region:** TODO (e.g., us-east-1)
-- **Lambda Function Name:** TODO (e.g., ccd-calculator-lambda)
-- **API Gateway Invoke URL:** TODO (e.g., https://abc123.execute-api.us-east-1.amazonaws.com/prod)
-- **Cleanup Confirmed (API Gateway & Lambda Deleted):** TODO (Yes/No)
+- **Student Name:** Sandesh Basnet
+- **Student ID:** 77576075
+- **AWS Region:** Asia Pacific (Sydney), ap-southeast-2
+- **Lambda Function Name:** ccd-calculator-lambda
+- **API Gateway Invoke URL:** https://d721mz2p1c.execute-api.ap-southeast-2.amazonaws.com
+- **Cleanup Confirmed (API Gateway & Lambda Deleted):** Yes. The API and Lambda function were deleted and no longer appeared in the AWS CLI listings.
 
 ## Reflection & Observations
-1. TODO: Paste a sample `curl` command and JSON response from your live API Gateway endpoint.
-2. TODO: Explain how AWS Lambda billing (per request & 1ms duration) differs from EC2 or Elastic Beanstalk.
-3. TODO: Describe the IAM execution role / permission allowing API Gateway to invoke your Lambda function.
-4. TODO: Explain what a "cold start" is in FaaS and when it matters.
-5. TODO: Confirm how you verified both the API Gateway and Lambda function were deleted.
+1. curl "https://d721mz2p1c.execute-api.ap-southeast-2.amazonaws.com/calc?a=12&b=8&op=add" returned {"a":12.0,"b":8.0,"op":"add","result":20.0}. POST division returned 5 and GET path multiplication returned 42. Division by zero returned HTTP 400.
+2. Lambda charges for requests and execution duration, measured in millisecond increments and based on configured memory. The EC2 instance used by Elastic Beanstalk can accrue charges while idle.
+3. Lambda assumed a dedicated execution role for writing CloudWatch logs. A separate Lambda resource policy allowed only the lab HTTP API to invoke the function.
+4. A cold start occurs when Lambda has to initialize a new runtime before processing a request, such as when traffic resumes after idle time or concurrency increases.
+5. I verified deletion through AWS CLI listings and removed the lab log group and execution role.
