@@ -26,7 +26,7 @@ NEXT_STEP=""
 
 if [ "$CURRENT_STEP" = "1" ]; then
   echo "🔍 Evaluating Step 1: Lambda calculate() Operations..."
-  if pytest tests/test_step1_operations.py; then
+  if python -m pytest tests/test_step1_operations.py; then
     echo "✅ Step 1 tests passed!"
     if [ "$BRANCH_NAME" = "main" ]; then
       echo "2" > "$STEP_FILE"
@@ -43,7 +43,7 @@ if [ "$CURRENT_STEP" = "1" ]; then
 
 elif [ "$CURRENT_STEP" = "2" ]; then
   echo "🔍 Evaluating Step 2: Full Lambda + API Gateway Tests..."
-  if pytest; then
+  if python -m pytest; then
     echo "✅ Step 2 tests passed!"
     if [ "$BRANCH_NAME" = "main" ]; then
       echo "3" > "$STEP_FILE"
@@ -60,7 +60,7 @@ elif [ "$CURRENT_STEP" = "2" ]; then
 
 elif [ "$CURRENT_STEP" = "3" ]; then
   echo "🔍 Evaluating Step 3: AWS Deployment Evidence..."
-  pytest
+  python -m pytest
   if [ ! -f "AWS_DEPLOYMENT.md" ] || grep -qi "TODO" AWS_DEPLOYMENT.md; then
     echo "❌ Please replace all TODO placeholders in AWS_DEPLOYMENT.md."
     exit 1
@@ -79,7 +79,7 @@ elif [ "$CURRENT_STEP" = "3" ]; then
 
 else
   echo "🎉 Lab already completed. Running full test suite..."
-  pytest
+  python -m pytest
 fi
 
 if [ "$ADVANCED" = "true" ]; then
